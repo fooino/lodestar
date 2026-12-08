@@ -47,6 +47,7 @@ Start from `Exception.php.tpl`. Fill `{{namespace}}`, `{{class}}`, `{{range}}`, 
 - The docblock states the full range: `The code range is 1300 to 1399`.
 - `protected $code` is the first code of the class.
 - Every method is `final public function _<code>(): static` and chains `setMessage('msg....')`, `setCode(<code>)`, set the level with one of `FooinoException` methods like `warning()`, `error()`, `critical()`, and `setHttpStatusCode(...)`, and `shouldReport()`.
+- Levels are `Fooino\Core\Enums\LogLevel` cases; the template declares `protected LogLevel $level = LogLevel::ERROR`, so import the enum when you set a class-level default.
 - Message keys are `msg.<camelCaseClassName><Condition>`; never user-facing English.
 - Match the level and HTTP status of the neighbouring methods unless the condition demands otherwise.
 - Add a method to an existing class in the same style as its neighbours.

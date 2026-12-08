@@ -41,15 +41,14 @@ Rename `src/Providers/SkeletonServiceProvider.php` to `src/Providers/{PACKAGE_NA
 |---|---|
 | `namespace Fooino\Skeleton\Providers;` | `namespace Fooino\{PACKAGE_NAMESPACE}\Providers;` |
 | `class SkeletonServiceProvider extends ServiceProvider` | `class {PACKAGE_NAMESPACE}ServiceProvider extends ServiceProvider` |
-| Every `fooino-skeleton-{xxx}` (config, migrations, langs, assets, views, publish-all) | `fooino-{PACKAGE_SLUG}-{xxx}` |
-| Every `config('fooino-skeleton.{xxx}')` | `config('fooino-{PACKAGE_SLUG}.{xxx}')` |
-| `lang_path("vendor/fooino/skeleton")` | `lang_path("vendor/fooino/{PACKAGE_SLUG}")` |
+| Every `fooino-skeleton` (configs, migrations, langs, assets, views, publish-all) | `fooino-{PACKAGE_SLUG}` |
+| `lang_path('vendor/fooino/skeleton')` | `lang_path('vendor/fooino/{PACKAGE_SLUG}')` |
 | `public_path('vendor/fooino/skeleton')` | `public_path('vendor/fooino/{PACKAGE_SLUG}')` |
-| `resource_path("views/vendor/fooino/skeleton")` | `resource_path("views/vendor/fooino/{PACKAGE_SLUG}")` |
+| `resource_path('views/vendor/fooino/skeleton')` | `resource_path('views/vendor/fooino/{PACKAGE_SLUG}')` |
 | `SkeletonServiceProvider::class` | `{PACKAGE_NAMESPACE}ServiceProvider::class` |
 | `SkeletonEventServiceProvider::class` | `{PACKAGE_NAMESPACE}EventServiceProvider::class` |
-| `$this->loadTranslationsFrom(__DIR__ . "/../../lang", 'skeleton');` | `$this->loadTranslationsFrom(__DIR__ . "/../../lang", '{PACKAGE_LOWER}');` |
-| `$this->loadViewsFrom(__DIR__ . "/../../resources/views", 'skeleton');` | `$this->loadViewsFrom(__DIR__ . "/../../resources/views", '{PACKAGE_LOWER}');` |
+| `$this->loadTranslationsFrom(path: __DIR__ . '/../../lang', namespace: 'skeleton');` | `$this->loadTranslationsFrom(path: __DIR__ . '/../../lang', namespace: '{PACKAGE_LOWER}');` |
+| `$this->loadViewsFrom(path: __DIR__ . '/../../resources/views', namespace: 'skeleton');` | `$this->loadViewsFrom(path: __DIR__ . '/../../resources/views', namespace: '{PACKAGE_LOWER}');` |
 | `__('skeleton::file.key')` in the translation comment | `__('{PACKAGE_LOWER}::file.key')` |
 | `skeleton:: prefix` in the view comment | `{PACKAGE_LOWER}:: prefix` |
 
@@ -62,7 +61,7 @@ Rename `src/Providers/SkeletonServiceProvider.php` to `src/Providers/{PACKAGE_NA
 | `tests/TestCase.php` | `namespace Fooino\Skeleton\Tests;` | `namespace Fooino\{PACKAGE_NAMESPACE}\Tests;` |
 | `tests/TestCase.php` | `use Fooino\Skeleton\Providers\SkeletonServiceProvider;` | `use Fooino\{PACKAGE_NAMESPACE}\Providers\{PACKAGE_NAMESPACE}ServiceProvider;` |
 | `tests/TestCase.php` | `SkeletonServiceProvider::class` | `{PACKAGE_NAMESPACE}ServiceProvider::class` |
-| `tests/Pest.php` | `Fooino\Skeleton\Tests\TestCase::class` | `Fooino\{PACKAGE_NAMESPACE}\Tests\TestCase::class` |
+| `tests/Pest.php` | `use Fooino\Skeleton\Tests\TestCase;` | `use Fooino\{PACKAGE_NAMESPACE}\Tests\TestCase;` |
 
 ### 4. `src/helpers.php`
 
@@ -74,7 +73,7 @@ Rename `src/Providers/SkeletonServiceProvider.php` to `src/Providers/{PACKAGE_NA
 
 | File | From | To |
 |---|---|---|
-| `phpunit.xml` | `name="Skeleton Package Tests"` | `name="{PACKAGE_NAMESPACE} Package Tests"` |
+| `phpunit.xml` | `value="skeleton"` | `value="{PACKAGE_SLUG}"` |
 | `phpdoc.dist.xml` | `<title>Skeleton API Documentation</title>` | `<title>{PACKAGE_NAMESPACE} API Documentation</title>` |
 
 ### 6. Docs
@@ -87,7 +86,6 @@ Rename `src/Providers/SkeletonServiceProvider.php` to `src/Providers/{PACKAGE_NA
 | `README.md` | `composer require fooino/skeleton` | `composer require fooino/{PACKAGE_SLUG}` |
 | `README.md` | `git clone https://github.com/fooino/skeleton.git` | `git clone https://github.com/fooino/{PACKAGE_SLUG}.git` |
 | `README.md` | `cd ./packages/skeleton` | `cd ./packages/{PACKAGE_SLUG}` |
-| `README.md` | everything from `## 🔄 Scaffold a New Package From This Skeleton` to the end of the file | delete |
 
 ### 7. `.github/workflows/main.yml`
 
@@ -97,3 +95,10 @@ Rename `src/Providers/SkeletonServiceProvider.php` to `src/Providers/{PACKAGE_NA
 | `fooino-docs/skeleton` (every occurrence) | `fooino-docs/{PACKAGE_SLUG}` |
 | `git add skeleton/` | `git add {PACKAGE_SLUG}/` |
 | `Update skeleton docs from fooino/skeleton@` | `Update {PACKAGE_SLUG} docs from fooino/{PACKAGE_SLUG}@` |
+
+### 8. Final cleanup
+
+1. Remove the `## 🔄 Scaffold a New Package From This Skeleton` section from `README.md` to the end of the file.
+2. Regenerate the autoloader with `composer dump-autoload`.
+3. Run the tests to verify the replacement: `./vendor/bin/pest`.
+4. Regenerate the agent files with `composer ai:sync`.
