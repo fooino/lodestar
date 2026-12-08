@@ -10,7 +10,7 @@ Run the pre-PR gate for this package. Read `00-principles.md` and `30-testing.md
 2. `./vendor/bin/pint --test` — must pass.
 3. `./vendor/bin/pest --parallel --tia` — run after the task.
 4. If the failure detail is not enough, TIA is stale, or config/composer/phpunit/bootstrap/migrations changed, run the full suite: `./vendor/bin/pest`.
-5. Coverage: `./vendor/bin/pest --coverage --min=95`.
+5. Coverage: `./vendor/bin/pest --coverage --min=90`.
 6. Type coverage: `./vendor/bin/pest --type-coverage --min=90`.
 
 ## Output

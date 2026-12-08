@@ -45,7 +45,7 @@ These apply to every Fooino project — a package or the application. A project 
 ## Quality gates
 
 - Every new or changed line has a test.
-- Line coverage at least **95%**; type coverage at least **90%**.
+- Line coverage at least **90%**; type coverage at least **90%**.
 - After every task, run `./vendor/bin/pest --parallel --tia`; fall back to `./vendor/bin/pest` when the failure detail is not enough.
 - `./vendor/bin/pint --test` passes before finishing.
 

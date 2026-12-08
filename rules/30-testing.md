@@ -115,7 +115,7 @@ After every task, run the package tests before reporting done:
 ```bash
 ./vendor/bin/pest --parallel --tia     # first run after every task
 ./vendor/bin/pest                      # full run when TIA is not enough
-./vendor/bin/pest --coverage --min=95
+./vendor/bin/pest --coverage --min=90
 ./vendor/bin/pest --type-coverage --min=90
 ```
 

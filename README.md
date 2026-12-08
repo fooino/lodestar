@@ -78,6 +78,8 @@ The Kilo adapter mirrors `commands/` into `.kilo/commands/` and `agents/` into `
 | Command | Purpose |
 |---|---|
 | `check-standards` | Audit the code against the rules; asks every file or branch diff first, then writes `RULES_AUDIT.md` |
+| `check-naming` | Audit comments, identifiers, and PSR-4 namespaces for spelling, grammar, naming, and Linux case errors |
+| `new-doc` | Ask what to document and where in `docs/markdown/`, then write the reference page |
 | `file-tree` | Write every project file as a tree to `file-tree.md`, with `helpers.php` functions by name |
 | `pre-pr` | Run the quality gate and fix formatting only |
 | `new-error` | Add an error code through the `exception-architect` agent |

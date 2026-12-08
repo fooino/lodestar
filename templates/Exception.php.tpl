@@ -2,6 +2,7 @@
 
 namespace {{namespace}}\Exceptions;
 
+use Fooino\Core\Enums\LogLevel;
 use Fooino\Core\Exceptions\FooinoException;
 
 /**
@@ -13,7 +14,7 @@ class {{class}}Exception extends FooinoException
 
     protected $code = {{firstCode}};
 
-    protected string $level = 'error';
+    protected LogLevel $level = LogLevel::ERROR;
 
     /**
      * Describe the condition that triggers this code

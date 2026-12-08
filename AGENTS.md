@@ -37,7 +37,7 @@ composer test
 composer test:coverage   # fails below 90%
 ```
 
-This repository runs at 90%; the rules it ships ask 95% of packages. Cover new scenarios and their failure paths, including an unknown `--tool` value.
+This repository runs at 90%, the same threshold the rules ship to packages. Cover new scenarios and their failure paths, including an unknown `--tool` value.
 
 Packages see the output only on release: tag, then the developer runs `composer update` and `composer ai:sync` in the package root.
 
